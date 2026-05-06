@@ -1,0 +1,12 @@
+PREFIX supplykg: <https://w3id.org/supplykg/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?supplierLabel ?productLabel ?category
+WHERE {
+  ?supplier a supplykg:Supplier ;
+            rdfs:label ?supplierLabel ;
+            supplykg:supplierFor ?product .
+  ?product rdfs:label ?productLabel ;
+           supplykg:category ?category .
+}
+LIMIT 50

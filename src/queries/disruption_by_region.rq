@@ -1,0 +1,13 @@
+PREFIX supplykg: <https://w3id.org/supplykg/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?regionLabel (COUNT(?event) AS ?eventCount) (AVG(?severity) AS ?avgSeverity) (AVG(?recoveryDays) AS ?avgRecoveryDays)
+WHERE {
+  ?event a supplykg:DisruptionEvent ;
+         supplykg:occurredInRegion ?region ;
+         supplykg:severity ?severity ;
+         supplykg:fullRecoveryDays ?recoveryDays .
+  ?region rdfs:label ?regionLabel .
+}
+GROUP BY ?regionLabel
+ORDER BY DESC(?eventCount)

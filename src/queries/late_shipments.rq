@@ -1,0 +1,11 @@
+PREFIX supplykg: <https://w3id.org/supplykg/>
+
+SELECT ?shipment ?risk ?mode ?status
+WHERE {
+  ?shipment a supplykg:Shipment ;
+            supplykg:lateDeliveryRisk ?risk ;
+            supplykg:shippingMode ?mode ;
+            supplykg:deliveryStatus ?status .
+  FILTER(?risk = 1)
+}
+LIMIT 50

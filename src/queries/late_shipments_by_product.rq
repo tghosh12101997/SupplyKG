@@ -1,0 +1,13 @@
+PREFIX supplykg: <https://w3id.org/supplykg/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?productLabel (COUNT(?shipment) AS ?lateShipments)
+WHERE {
+  ?shipment a supplykg:Shipment ;
+            supplykg:transports ?product ;
+            supplykg:lateDeliveryRisk 1 .
+  ?product rdfs:label ?productLabel .
+}
+GROUP BY ?productLabel
+ORDER BY DESC(?lateShipments)
+LIMIT 20

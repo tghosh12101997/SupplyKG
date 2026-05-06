@@ -1,0 +1,10 @@
+PREFIX supplykg: <https://w3id.org/supplykg/>
+
+SELECT ?industry (COUNT(?event) AS ?events) (AVG(?loss) AS ?avgRevenueLossUSD)
+WHERE {
+  ?event a supplykg:DisruptionEvent ;
+         supplykg:industry ?industry ;
+         supplykg:revenueLossUSD ?loss .
+}
+GROUP BY ?industry
+ORDER BY DESC(?events)

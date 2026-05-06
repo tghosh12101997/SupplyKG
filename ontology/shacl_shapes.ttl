@@ -1,0 +1,57 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix supplykg: <https://w3id.org/supplykg/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+supplykg:SupplierShape
+    a sh:NodeShape ;
+    sh:targetClass supplykg:Supplier ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:message "Every supplier should have a readable label." ;
+    ] ;
+    sh:property [
+        sh:path supplykg:locatedIn ;
+        sh:minCount 1 ;
+        sh:message "Every supplier should be linked to a country." ;
+    ] ;
+    sh:property [
+        sh:path supplykg:lateDeliveryRisk ;
+        sh:minCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1 ;
+        sh:message "Supplier late-delivery risk should be a decimal between 0 and 1." ;
+    ] .
+
+supplykg:ShipmentShape
+    a sh:NodeShape ;
+    sh:targetClass supplykg:Shipment ;
+    sh:property [ sh:path supplykg:startsFrom ; sh:minCount 1 ] ;
+    sh:property [ sh:path supplykg:endsAt ; sh:minCount 1 ] ;
+    sh:property [ sh:path supplykg:transports ; sh:minCount 1 ] ;
+    sh:property [
+        sh:path supplykg:lateDeliveryRisk ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1 ;
+        sh:minCount 1 ;
+    ] .
+
+supplykg:DisruptionEventShape
+    a sh:NodeShape ;
+    sh:targetClass supplykg:DisruptionEvent ;
+    sh:property [ sh:path supplykg:occurredInRegion ; sh:minCount 1 ] ;
+    sh:property [ sh:path supplykg:eventType ; sh:minCount 1 ] ;
+    sh:property [
+        sh:path supplykg:severity ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 5 ;
+    ] ;
+    sh:property [
+        sh:path supplykg:fullRecoveryDays ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+    ] .

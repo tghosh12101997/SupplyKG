@@ -1,0 +1,15 @@
+PREFIX supplykg: <https://w3id.org/supplykg/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?supplierLabel ?countryLabel ?risk ?shipments ?sales
+WHERE {
+  ?supplier a supplykg:Supplier ;
+            rdfs:label ?supplierLabel ;
+            supplykg:locatedIn ?country ;
+            supplykg:lateDeliveryRisk ?risk ;
+            supplykg:shipmentCount ?shipments ;
+            supplykg:totalSalesUSD ?sales .
+  ?country rdfs:label ?countryLabel .
+  FILTER(?risk >= 0.75 && ?shipments >= 1)
+}
+LIMIT 25

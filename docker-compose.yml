@@ -1,0 +1,12 @@
+services:
+  fuseki:
+    image: stain/jena-fuseki:latest
+    container_name: supplykg-fuseki
+    ports:
+      - "3030:3030"
+    environment:
+      - ADMIN_PASSWORD=admin
+      - FUSEKI_DATASET_1=supplykg
+    volumes:
+      - ./fuseki-data:/fuseki
+      - ./data/rdf:/staging

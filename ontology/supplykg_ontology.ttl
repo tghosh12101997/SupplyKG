@@ -1,0 +1,32 @@
+@prefix supplykg: <https://w3id.org/supplykg/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+supplykg: a owl:Ontology ;
+    rdfs:label "SupplyKG ontology" ;
+    rdfs:comment "A compact ontology for modelling supply-chain entities, shipments, regions and disruption exposure." .
+
+supplykg:Supplier a owl:Class ; rdfs:label "Supplier" .
+supplykg:Warehouse a owl:Class ; rdfs:label "Warehouse" .
+supplykg:Shipment a owl:Class ; rdfs:label "Shipment" .
+supplykg:Product a owl:Class ; rdfs:label "Product" .
+supplykg:Country a owl:Class ; rdfs:label "Country" .
+supplykg:DisruptionEvent a owl:Class ; rdfs:label "Disruption event" .
+
+supplykg:locatedIn a owl:ObjectProperty ; rdfs:label "located in" .
+supplykg:startsFrom a owl:ObjectProperty ; rdfs:label "starts from" .
+supplykg:endsAt a owl:ObjectProperty ; rdfs:label "ends at" .
+supplykg:transports a owl:ObjectProperty ; rdfs:label "transports" .
+supplykg:supplierFor a owl:ObjectProperty ; rdfs:label "supplier for" .
+supplykg:occurredIn a owl:ObjectProperty ; rdfs:label "occurred in" .
+supplykg:exposedTo a owl:ObjectProperty ; rdfs:label "exposed to" .
+
+supplykg:deliveryStatus a owl:DatatypeProperty ; rdfs:label "delivery status" .
+supplykg:shippingMode a owl:DatatypeProperty ; rdfs:label "shipping mode" .
+supplykg:lateDeliveryRisk a owl:DatatypeProperty ; rdfs:label "late delivery risk" .
+supplykg:eventType a owl:DatatypeProperty ; rdfs:label "event type" .
+supplykg:severity a owl:DatatypeProperty ; rdfs:label "severity" .
+supplykg:eventDate a owl:DatatypeProperty ; rdfs:label "event date" .
+supplykg:recoveryDays a owl:DatatypeProperty ; rdfs:label "recovery days" .
+supplykg:category a owl:DatatypeProperty ; rdfs:label "category" .

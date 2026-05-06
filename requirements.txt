@@ -1,0 +1,9 @@
+pandas>=2.2.0
+rdflib>=7.0.0
+pyshacl>=0.26.0
+SPARQLWrapper>=2.0.0
+streamlit>=1.36.0
+plotly>=5.22.0
+networkx>=3.3
+python-dotenv>=1.0.1
+requests>=2.32.0

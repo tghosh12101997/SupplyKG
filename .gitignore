@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.ipynb_checkpoints/
+data/raw/**/*.csv
+data/raw/**/*.xlsx
+data/raw/**/*.zip
+data/processed/*.csv
+data/rdf/*.ttl
+data/rdf/*.jsonld
+fuseki-data/
