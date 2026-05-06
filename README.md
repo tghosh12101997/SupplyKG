@@ -1,14 +1,57 @@
-# SupplyKG: Semantic Data Management for Security-of-Supply Analysis
+# SupplyKG: RDF Knowledge Graph for Supply-Chain Risk and Disruption Analysis
 
-**Author:** Tathagata Ghosh  
-**Project type:** Linked Data / RDF / SPARQL / DCAT / SHACL portfolio project
+SupplyKG is a semantic data management prototype that transforms supply-chain and disruption-recovery datasets into an RDF knowledge graph. The project integrates operational shipment data, supplier/product entities, disruption events, region-level risk indicators, DCAT catalogue metadata, SHACL validation, local SPARQL querying, and a Streamlit dashboard.
 
-SupplyKG is a semantic data management prototype for security-of-supply analysis. It integrates supply-chain records and disruption-event data into an RDF knowledge graph, validates it with SHACL, describes datasets using DCAT metadata, and provides a small Streamlit dashboard for risk exploration.
+The project was developed by **Tathagata Ghosh** as a portfolio project for roles related to research data management, semantic data engineering, Linked Data, RDF transformation, SPARQL querying, knowledge graphs, and security-of-supply analysis.
 
-The current MVP uses two Kaggle datasets:
+---
 
-1. DataCo Smart Supply Chain for Big Data Analysis
-2. Supply Chain Disruption and Recovery Dataset
+## Project motivation
+
+Modern supply chains depend on data from many sources: shipments, suppliers, products, regions, disruptions, recovery times, delivery delays, and risk signals. In normal analytics workflows, these datasets often stay as separate CSV tables. SupplyKG shows how such heterogeneous records can be converted into a semantic knowledge graph where entities and relationships become queryable through RDF and SPARQL.
+
+The project demonstrates:
+
+- transformation of tabular supply-chain records into RDF triples
+- semantic modelling of suppliers, shipments, products, countries, regions, and disruption events
+- DCAT-based metadata catalogue generation
+- SHACL-based validation of RDF graph quality
+- local SPARQL querying over generated RDF data
+- Streamlit dashboard for risk exploration
+- optional Apache Jena Fuseki deployment for SPARQL endpoint usage
+
+---
+
+## Technical stack
+
+| Layer | Technology |
+|---|---|
+| Data processing | Python, Pandas |
+| RDF generation | RDFLib |
+| RDF formats | Turtle, JSON-LD |
+| Semantic metadata | DCAT |
+| Validation | SHACL, pySHACL |
+| Querying | SPARQL |
+| Dashboard | Streamlit, Plotly |
+| Optional endpoint | Apache Jena Fuseki |
+| Container support | Docker Compose |
+
+RDFLib is used to create RDF graphs, serialize them into formats such as Turtle and JSON-LD, and run SPARQL queries locally. DCAT is used because it is a W3C RDF vocabulary for improving interoperability between data catalogues. pySHACL is used to validate RDF graphs against SHACL shape constraints. Apache Jena Fuseki can be used as a SPARQL server for querying RDF data over HTTP.
+
+---
+
+## Datasets
+
+This project uses two Kaggle datasets:
+
+1. **DataCo Smart Supply Chain for Big Data Analysis**
+   - Used for shipment records, order references, products, countries, delivery status, late-delivery risk, sales, quantities, and shipping modes.
+
+2. **Supply Chain Disruption and Recovery Dataset**
+   - Used for disruption events, supplier regions, industries, supplier tiers, disruption severity, production impact, revenue loss, recovery times, and response strategies.
+
+Raw datasets are not included in this repository. Download them manually from Kaggle and place them in the expected folders.
+
 
 The project is intentionally designed as a small but complete research-data-management prototype. It shows data ingestion, schema harmonisation, RDF transformation, semantic modelling, SHACL validation, DCAT metadata, SPARQL querying, and a basic dashboard.
 
@@ -305,10 +348,4 @@ Future improvements:
 - add a natural-language-to-SPARQL interface
 
 ---
-
-## 13. Interview explanation
-
-A concise explanation:
-
-> SupplyKG is a Linked Data prototype for security-of-supply analysis. I integrated supply-chain and disruption-event datasets, harmonised them into processed relational tables, transformed them into RDF using a compact ontology, described the datasets with DCAT metadata, validated the graph with SHACL, and exposed the result through SPARQL queries and a dashboard. The aim was to demonstrate how heterogeneous operational data can become queryable semantic infrastructure.
 
